@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ex1</title>
+</head>
+<body>
+<h2>Calcul sur deux nombres</h2>
+<button onclick="calculer()">Calcul</button>
+
+<script>
+function calculer() {
+    let a = prompt("donner nombre 1");
+    let b = prompt("donner nombre 2");
+
+    a = Number(a);
+    b = Number(b);
+
+    let s = a + b;
+    let d = a - b;
+    let p = a * b;
+    let q = a / b;
+
+    alert("Somme = " + s);
+    alert("Difference = " + d);
+    alert("Produit = " + p);
+    alert("Quotient = " + q);
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ex2</title>
+</head>
+<body>
+<h2>deviner un nombre</h2>
+<button onclick="jeu()">Jouer</button>
+
+<script>
+function jeu() {
+    var n = Math.floor(Math.random() * 10) + 1;
+    var x;
+    var c = 0;
+
+    do {
+        x = prompt("deviner nombre entre 1 et 10");
+        x = Number(x);
+        c++;
+
+        if (x < n) {
+            alert("plus grand");
+        } else if (x > n) {
+            alert("plus petit");
+        }
+
+    } while (x != n);
+
+    alert("bravo, essais = " + c);
+}
+</script>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz JavaScript</title>
+</head>
+<body>
+
+<h2>Quiz interactif</h2>
+<button onclick="lancerQuiz()">Démarrer le Quiz</button>
+
+<script>
+const QUESTIONS = [
+    ["Capitale du Maroc ?", "rabat"],
+    ["capitale du france?", "paris"],
+    ["capitale du japan?", "tokyo"]
+];
+
+function lancerQuiz() {
+    let score = 0;
+
+    for (let i = 0; i < QUESTIONS.length; i++) {
+
+        let question = QUESTIONS[i][0];
+        let reponseCorrecte = QUESTIONS[i][1];
+
+        let reponseUser = prompt(question);
+
+        if (reponseUser.toLowerCase() === reponseCorrecte) {
+            alert("Réponse juste");
+            score++;
+        } else {
+            alert("Réponse fausse");
+        }
+    }
+
+    alert("Résultat : " + score + "/" + QUESTIONS.length);
+}
+</script>
+
+</body>
+</html>
